@@ -1,85 +1,242 @@
-# Universal Dashboard Web Service
+# Modern Dashboard - Universal Display System
 
-A modern, responsive dashboard web service designed to display on any internet-connected device. Features a card-based design with weather, calendar, local information, and news feeds with automatic updates.
+A sleek, modern dashboard web application optimized for landscape displays. Built with cutting-edge technologies to deliver real-time information with stunning visuals.
 
-## Features
+## ✨ Modern Stack
 
-### Architecture & Performance
+### Frontend
+- **React 18** - Modern UI library with hooks and concurrent features
+- **TypeScript** - Type-safe development
+- **Vite** - Lightning-fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Framer Motion** - Smooth animations and transitions
+- **React Query** - Powerful data fetching and caching
 
-- **Universal Compatibility**: Runs on any device with a web browser
-- **Server-Side Rendering**: Static HTML generation for optimal performance
-- **Multi-Device Support**: Single dashboard service can serve multiple displays
-- **Auto-Updates**: Refreshes data every 15 minutes
-- **Responsive Design**: Adapts to various screen sizes and orientations
+### Backend
+- **FastAPI** - Modern Python web framework
+- **Async/Await** - High-performance async operations
+- **Pydantic** - Data validation and settings management
+- **aiohttp** - Async HTTP client
 
-### Design & Display
+### Deployment
+- **Docker** - Containerized architecture
+- **Nginx** - Production-ready web server
+- **Multi-stage builds** - Optimized container images
 
-- **Modern Card-Based Design**: Glassmorphism effects with performance optimizations
-- **Smart Calendar**: Complete month view with adjacent month days
-- **Device-Adaptive**: Optimized for tablets, smartphones, desktop monitors, and smart TVs
+## 🎨 Features
 
-### Integrations
+### Design
+- **Glassmorphism UI** - Modern glass-effect cards with blur and transparency
+- **Landscape-Optimized Layout** - 3-column grid designed for wide displays
+- **Smooth Animations** - Framer Motion powered transitions
+- **Dark Theme** - Eye-friendly dark interface with cyan accents
+- **Responsive** - Adapts from mobile to ultra-wide displays
 
-- **Real Weather Data**: Current conditions, 5-day forecast, and air quality from OpenWeatherMap
-- **RSS Feed Support**: Dual news and events tickers with smooth animations
-- **Google Calendar**: Optional OAuth 2.0 integration for calendar events
-- **Canvas LMS**: Educational dashboard features for instructors and students
-- **Traffic Patterns**: Local traffic data for commute planning
+### Data Sources
+- **Weather** - Real-time weather, 5-day forecast, hourly predictions
+- **Calendar** - Google Calendar integration with event display
+- **RSS News** - Multi-source news aggregation with ticker
+- **Traffic** - Travel times and traffic conditions (Mapbox)
 
-### Security & Access
+### Technical Features
+- **Real-time Updates** - Auto-refresh every 15 minutes
+- **Caching** - Smart caching reduces API calls
+- **Error Handling** - Graceful fallbacks to mock data
+- **Health Checks** - Docker health monitoring
+- **Tailscale Ready** - Secure remote access integration
 
-- **Secure Remote Access**: Optional Tailscale integration for secure remote viewing
-- **Environment-Based Configuration**: API keys managed securely
-- **No Client Dependencies**: Pure HTML/CSS dashboard with no JavaScript requirements
-
-## Architecture
+## 🏗️ Architecture
 
 ```
-┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│   Docker Host   │────▶│   Web Service    │────▶│  Display Device │
-│  (Server/NAS)   │     │  (Port 8080)     │     │  (Any Browser)  │
-└─────────────────┘     └──────────────────┘     └─────────────────┘
-        │                        │                        │
-        ▼                        ▼                        ▼
-┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│   External APIs │     │  Static HTML     │     │   Web Browser   │
-│  - Weather      │     │  (Auto-refresh)  │     │   (Fullscreen)  │
-│  - RSS Feeds    │     │                  │     │                 │
-│  - Calendar     │     │                  │     │                 │
-│  - Canvas LMS   │     │                  │     │                 │
-└─────────────────┘     └──────────────────┘     └─────────────────┘
-                                                          │
-                         Optional: Tailscale             ▼
-                        ┌──────────────────┐     ┌─────────────────┐
-                        │    TSDProxy      │     │     Display     │
-                        │ (Reverse Proxy)  │     │   (Any Size)    │
-                        └──────────────────┘     └─────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│                    Docker Compose                        │
+└─────────────────────────────────────────────────────────┘
+         │                              │
+         ▼                              ▼
+┌──────────────────┐          ┌──────────────────┐
+│  Backend API     │          │  Frontend SPA    │
+│  (FastAPI)       │◄────────►│  (React + Vite)  │
+│  Port 8000       │          │  Port 8080       │
+└──────────────────┘          └──────────────────┘
+         │                              │
+         ▼                              ▼
+┌──────────────────┐          ┌──────────────────┐
+│  External APIs   │          │   Nginx Server   │
+│  - Weather       │          │   Static Assets  │
+│  - Calendar      │          │   Compression    │
+│  - RSS Feeds     │          │   Caching        │
+│  - Traffic       │          │                  │
+└──────────────────┘          └──────────────────┘
 ```
 
-## Quick Start
+## 🚀 Quick Start
 
-### Step 1: Deploy Dashboard Service
+### Prerequisites
+- Docker and Docker Compose
+- API keys (see Configuration section)
 
-Deploy the dashboard web service on any system with Docker support:
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <your-repo-url>
+   cd dashboard
+   ```
+
+2. **Configure environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your API keys
+   ```
+
+3. **Start the dashboard**
+   ```bash
+   docker compose up -d
+   ```
+
+4. **Access the dashboard**
+   - Open your browser to `http://localhost:8080`
+   - The dashboard will load with live data
+
+### Development Mode
+
+**Backend Development:**
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+**Frontend Development:**
+```bash
+cd frontend
+npm install
+npm run dev
+# Opens at http://localhost:5173
+```
+
+## ⚙️ Configuration
+
+### Environment Variables (.env)
 
 ```bash
-# Clone repository
-git clone https://github.com/your-username/universal-dashboard.git
-cd universal-dashboard
+# Required: Weather Data
+OPENWEATHER_API_KEY=your_api_key_here
+WEATHER_LOCATION=Winston-Salem,NC,US
+WEATHER_UNITS=imperial
 
-# Set up environment
-cp .env.example .env
-# Edit .env with your API keys
+# Optional: Google Calendar
+GOOGLE_CALENDAR_CLIENT_ID=your_client_id
+GOOGLE_CALENDAR_CLIENT_SECRET=your_client_secret
 
-# Deploy with Docker
+# Optional: Traffic Data
+MAPBOX_API_KEY=your_mapbox_key
+
+# Settings
+RSS_ITEMS_PER_FEED=5
+PORT=8080
+```
+
+### API Keys Setup
+
+**OpenWeatherMap (Required):**
+1. Sign up at https://openweathermap.org/api
+2. Get free API key
+3. Add to `.env` file
+
+**Google Calendar (Optional):**
+1. Go to https://console.cloud.google.com/
+2. Create OAuth 2.0 credentials
+3. Add `http://localhost:8081` as redirect URI
+4. Download credentials and add to `.env`
+
+**Mapbox (Optional):**
+1. Sign up at https://account.mapbox.com/
+2. Create access token
+3. Add to `.env` file
+
+### Dashboard Configuration (backend/config.json)
+
+```json
+{
+  "weather": {
+    "location": "YourCity,State,Country",
+    "units": "imperial",
+    "timezone": "America/New_York"
+  },
+  "rss_feeds": {
+    "Source Name": "https://example.com/feed.xml"
+  },
+  "traffic": {
+    "destinations": [
+      {"name": "Home", "lat": 36.0826, "lng": -80.2741}
+    ]
+  },
+  "display": {
+    "refresh_interval": 900,
+    "theme": "dark",
+    "orientation": "landscape"
+  }
+}
+```
+
+## 📱 Display Setup
+
+### Desktop/Laptop (Kiosk Mode)
+
+**Chrome/Edge:**
+```bash
+# Windows
+chrome.exe --kiosk --app=http://localhost:8080
+
+# macOS
+open -a "Google Chrome" --args --kiosk --app=http://localhost:8080
+
+# Linux
+google-chrome --kiosk --app=http://localhost:8080
+```
+
+### Tablets & Smartphones
+1. Open browser to `http://your-server:8080`
+2. Add to home screen for app-like experience
+3. Use full-screen mode
+
+### Raspberry Pi (Optional)
+```bash
+# Install minimal browser
+sudo apt install chromium-browser
+
+# Auto-start dashboard
+cat > ~/.config/autostart/dashboard.desktop << EOF
+[Desktop Entry]
+Type=Application
+Name=Dashboard
+Exec=chromium-browser --kiosk --app=http://your-server:8080
+EOF
+```
+
+## 🐳 Docker Details
+
+### Services
+
+**backend** - FastAPI Python server
+- Image: Custom (Python 3.11 slim)
+- Port: 8000
+- Health: /health endpoint
+
+**frontend** - React SPA served by Nginx
+- Image: Multi-stage (Node 20 + Nginx Alpine)
+- Port: 8080
+- Health: /health endpoint
+
+### Commands
+
+```bash
+# Start services
 docker compose up -d
 
-# Access at http://localhost:8080
-```
-
-**Service Management:**
-
-```bash
 # View logs
 docker compose logs -f
 
@@ -89,294 +246,108 @@ docker compose restart
 # Stop services
 docker compose down
 
-# Update and rebuild
-git pull && docker compose up -d --build
+# Rebuild after changes
+docker compose up -d --build
+
+# View status
+docker compose ps
 ```
 
-### Step 2: Configure Display Devices
+## 🎨 Customization
 
-The dashboard works on any device with a web browser. Here are setup instructions for common use cases:
-
-#### Desktop/Laptop Displays
-
-**Chrome/Edge/Firefox (Full-screen kiosk):**
-
-```bash
-# Windows
-chrome.exe --kiosk --noerrdialogs --disable-infobars --incognito http://your-server:8080
-
-# macOS
-open -a "Google Chrome" --args --kiosk --noerrdialogs --disable-infobars --incognito http://your-server:8080
-
-# Linux
-google-chrome --kiosk --noerrdialogs --disable-infobars --incognito http://your-server:8080
-```
-
-#### Tablets and Smartphones
-
-1. Open your preferred browser
-2. Navigate to `http://your-server:8080`
-3. Add to home screen for easy access
-4. Use full-screen mode in browser settings
-
-**iOS Safari:**
-- Tap Share → Add to Home Screen
-- Open from home screen for full-screen experience
-
-**Android Chrome:**
-- Menu → Add to Home screen
-- Menu → Settings → Site settings → Full screen
-
-#### Smart TVs
-
-**Android TV/Google TV:**
-
-1. Install Chrome or Firefox from Google Play Store
-2. Navigate to dashboard URL
-3. Bookmark for easy access
-
-**Samsung Tizen/LG webOS:**
-
-1. Use built-in browser
-2. Navigate to dashboard URL
-3. Add to favorites
-
-#### Raspberry Pi (Optional Setup)
-
-For users who want to use a Raspberry Pi as a dedicated display:
-
-1. **Install Raspberry Pi OS Lite**
-2. **Install minimal browser setup:**
-   ```bash
-   sudo apt update && sudo apt install -y \
-       xserver-xorg xinit matchbox-window-manager \
-       midori unclutter
-   ```
-3. **Create simple kiosk script:**
-   ```bash
-   cat > ~/start_dashboard.sh << 'EOF'
-   #!/bin/bash
-   xset -dpms; xset s off; xset s noblank
-   unclutter -idle 0.5 -root &
-   matchbox-window-manager -use_titlebar no &
-   sleep 2
-   midori -e Fullscreen -a http://your-server:8080
-   EOF
-   chmod +x ~/start_dashboard.sh
-   ```
-
-### Remote Access with Tailscale (Optional)
-
-For secure access across networks:
-
-1. **Install Tailscale on your server:**
-   ```bash
-   curl -fsSL https://tailscale.com/install.sh | sh
-   sudo tailscale up
-   ```
-
-2. **Configure TSDProxy for easy access:**
-   ```bash
-   # Labels in docker-compose.yml already configured for TSDProxy
-   # Access at: https://dashboard-518.your-tailnet.ts.net
-   ```
-
-## Configuration
-
-### Environment Variables
-
-Create a `.env` file with your API keys:
-
-```bash
-# Required for weather data
-OPENWEATHER_API_KEY=your_openweather_api_key
-
-# Optional integrations
-GOOGLE_CALENDAR_CLIENT_ID=your_google_client_id
-GOOGLE_CALENDAR_CLIENT_SECRET=your_google_client_secret
-GOOGLE_MAPS_API_KEY=your_maps_api_key
-MAPBOX_API_KEY=your_mapbox_api_key
-CANVAS_BASE_URL=https://your-institution.instructure.com
-CANVAS_API_KEY=your_canvas_api_key
-
-# Display settings
-WEATHER_LOCATION=Winston-Salem,NC,US
-WEATHER_UNITS=imperial
-PORT=8080
-```
-
-### Dashboard Configuration
-
-Edit `src/config/config.json` to customize:
-
-#### Weather Settings
-```json
-{
-  "weather": {
-    "location": "Your City,State,Country",
-    "units": "metric",
-    "timezone": "America/New_York"
+### Changing Colors
+Edit `frontend/tailwind.config.js`:
+```javascript
+theme: {
+  extend: {
+    colors: {
+      accent: {
+        cyan: '#64ffda',  // Your color here
+      }
+    }
   }
 }
 ```
 
-#### RSS Feeds
+### Adding RSS Feeds
+Edit `backend/config.json`:
 ```json
 {
   "rss_feeds": {
-    "BBC News": "http://feeds.bbci.co.uk/news/rss.xml",
-    "Tech News": "https://techcrunch.com/feed/",
-    "Your Local News": "https://your-local-news.com/rss"
+    "Your Source": "https://example.com/feed.xml"
   }
 }
 ```
 
-#### Google Calendar Integration
+### Layout Modifications
+- Main layout: `frontend/src/components/Dashboard.tsx`
+- Widgets: `frontend/src/components/widgets/`
+- Styles: `frontend/src/index.css`
 
-1. Create OAuth 2.0 credentials at [Google Cloud Console](https://console.cloud.google.com/)
-2. Add your dashboard URL as authorized redirect URI
-3. Update `.env` with credentials
-4. Configure calendars in `config.json`:
+## 🔧 Troubleshooting
 
-```json
-{
-  "calendar": {
-    "calendars": {
-      "personal": {
-        "id": "your_calendar_id@group.calendar.google.com",
-        "name": "Personal",
-        "color": "#F4B400",
-        "enabled": true
-      }
-    },
-    "timezone": "America/New_York"
-  }
-}
-```
-
-## Device-Specific Optimizations
-
-### Performance Settings
-
-For older or less powerful devices, adjust display settings:
-
-```json
-{
-  "display": {
-    "refresh_interval": 1800,
-    "theme": "dark",
-    "show_seconds": false
-  }
-}
-```
-
-### Screen Size Adaptations
-
-The dashboard automatically adapts to screen size, but you can optimize for specific devices:
-
-- **Large displays (>1920px)**: All widgets displayed
-- **Medium displays (768-1920px)**: Responsive grid layout
-- **Small displays (<768px)**: Stacked layout optimized for mobile
-
-## Development & Testing
-
-### Local Development
-
-```bash
-# Clone repository
-git clone https://github.com/your-username/universal-dashboard.git
-cd universal-dashboard
-
-# Set up Python environment
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-# Configure API keys
-cp .env.example .env
-# Edit .env with your API keys
-
-# Generate dashboard
-python src/generate_dashboard.py
-
-# Test locally
-python -m http.server 8000 --directory output
-# Open http://localhost:8000
-```
-
-### Testing
-
-```bash
-# Run tests
-pytest tests/
-
-# Test specific components
-python test_dashboard.py
-python test_oauth.py
-```
-
-## Troubleshooting
-
-### Common Issues
-
-**Dashboard not loading:**
+### Dashboard not loading
 ```bash
 # Check service status
 docker compose ps
 
-# View logs
-docker compose logs -f
+# Check logs
+docker compose logs backend
+docker compose logs frontend
 
-# Test connectivity
-curl -I http://localhost:8080
+# Restart services
+docker compose restart
 ```
 
-**API integration issues:**
-1. Verify API keys in `.env` file
-2. Check service logs for authentication errors
-3. Ensure API services are accessible from your network
+### API errors
+- Verify API keys in `.env` file
+- Check API key validity
+- Review backend logs: `docker compose logs backend`
 
-**Display device problems:**
-1. Verify network connectivity to dashboard service
-2. Try different browsers
-3. Check firewall settings
-4. Ensure dashboard URL is correct
+### Build failures
+```bash
+# Clean rebuild
+docker compose down
+docker compose build --no-cache
+docker compose up -d
+```
 
-### Performance Optimization
+## 📊 API Endpoints
 
-**For high-traffic or multiple displays:**
-- Increase `refresh_interval` in config
-- Use caching proxy (nginx already included)
-- Monitor resource usage with `docker stats`
+Access the backend API directly:
 
-**For low-power display devices:**
-- Use dark theme to reduce power consumption
-- Disable unnecessary widgets in config
-- Reduce animation complexity in CSS
+- `GET /` - API info
+- `GET /health` - Health check
+- `GET /api/dashboard` - All dashboard data
+- `GET /api/weather` - Weather data only
+- `GET /api/calendar/events` - Calendar events
+- `GET /api/rss/articles` - RSS articles
+- `GET /api/traffic/destinations` - Traffic data
 
-## Security Considerations
+API docs available at: `http://localhost:8000/docs`
 
-- API keys stored in environment variables (not in containers)
-- Containers run as non-root users
-- No external JavaScript dependencies
-- OAuth tokens stored securely outside containers
-- Tailscale provides end-to-end encryption for remote access
+## 🔐 Security
 
-## Contributing
+- All secrets in environment variables
+- No hardcoded credentials
+- Docker containers run as non-root users
+- HTTPS ready (add reverse proxy)
+- Tailscale integration for secure remote access
 
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature-name`
-3. Commit changes: `git commit -am 'Add feature'`
-4. Push branch: `git push origin feature-name`
-5. Open Pull Request
+## 🚦 Performance
 
-## License
+- Frontend: Optimized React build with code splitting
+- Backend: Async operations with caching
+- Nginx: Gzip compression and static asset caching
+- Docker: Multi-stage builds for minimal image size
+
+## 📝 License
 
 MIT License - see LICENSE file for details
 
-## Acknowledgments
+## 🙏 Acknowledgments
 
-- Weather data from [OpenWeatherMap](https://openweathermap.org/)
-- [Tailscale](https://tailscale.com/) for secure networking
-- [TSDProxy](https://github.com/almeidapaulopt/tsdproxy) for reverse proxy
-- Designed for universal device compatibility
+- Weather data from OpenWeatherMap
+- Icons from Lucide React
+- UI framework: Tailwind CSS
+- Built with React, FastAPI, and Docker

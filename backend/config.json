@@ -1,0 +1,41 @@
+{
+  "weather": {
+    "location": "Winston-Salem,NC,US",
+    "units": "imperial",
+    "timezone": "America/New_York"
+  },
+  "rss_feeds": {
+    "BBC News": "http://feeds.bbci.co.uk/news/rss.xml",
+    "TechCrunch": "https://techcrunch.com/feed/",
+    "Higher Ed": "https://www.highereddive.com/feeds/news/",
+    "The Chronicle": "https://www.chronicle.com/section/news/feed"
+  },
+  "rss_settings": {
+    "items_per_feed": 5
+  },
+  "calendar": {
+    "use_mock_data": true,
+    "max_events_total": 15,
+    "timezone": "America/New_York"
+  },
+  "traffic": {
+    "service": "mapbox",
+    "destinations": [
+      {
+        "name": "Home",
+        "lat": 36.0826,
+        "lng": -80.2741
+      },
+      {
+        "name": "Downtown",
+        "lat": 36.0999,
+        "lng": -80.2442
+      }
+    ]
+  },
+  "display": {
+    "refresh_interval": 900,
+    "theme": "dark",
+    "orientation": "landscape"
+  }
+}
